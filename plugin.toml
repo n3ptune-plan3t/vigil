@@ -1,0 +1,121 @@
+id          = "n3ptune-plan3t/vigil"
+name        = "Vigil"
+version     = "1.0.0"
+plugin_api  = 36
+author      = "n3ptune-plan3t"
+license     = "MIT"
+icon        = "alarm"
+description = "Full-screen time check every N minutes (manual dismiss) and auto-clearing battery-drop toasts; also shows on the lockscreen."
+tags        = ["alarm", "clock", "battery", "focus", "lockscreen"]
+
+# ---------- shared settings (Settings -> Plugins -> Vigil) ----------
+[[setting]]
+key = "interval_minutes"
+type = "int"
+label_key = "settings.interval_minutes.label"
+description_key = "settings.interval_minutes.description"
+default = 30
+min = 1
+max = 720
+
+[[setting]]
+key = "align_to_clock"
+type = "bool"
+label_key = "settings.align_to_clock.label"
+description_key = "settings.align_to_clock.description"
+default = true
+
+[[setting]]
+key = "alarm_title"
+type = "string"
+label_key = "settings.alarm_title.label"
+default = "Time check"
+
+[[setting]]
+key = "time_format"
+type = "string"
+label_key = "settings.time_format.label"
+description_key = "settings.time_format.description"
+default = "%H:%M"
+
+[[setting]]
+key = "snooze_minutes"
+type = "int"
+label_key = "settings.snooze_minutes.label"
+default = 5
+min = 1
+max = 60
+
+[[setting]]
+key = "alarm_output"
+type = "select"
+label_key = "settings.alarm_output.label"
+default = "all"
+  [[setting.options]]
+  value = "all"
+  label_key = "settings.alarm_output.all"
+  [[setting.options]]
+  value = "focused"
+  label_key = "settings.alarm_output.focused"
+
+[[setting]]
+key = "sound_file"
+type = "file"
+label_key = "settings.sound_file.label"
+description_key = "settings.sound_file.description"
+extensions = [".ogg", ".wav", ".mp3", ".flac"]
+default = ""
+
+[[setting]]
+key = "battery_enabled"
+type = "bool"
+label_key = "settings.battery_enabled.label"
+default = true
+
+[[setting]]
+key = "battery_step"
+type = "int"
+label_key = "settings.battery_step.label"
+description_key = "settings.battery_step.description"
+default = 10
+min = 1
+max = 50
+
+[[setting]]
+key = "battery_toast_seconds"
+type = "int"
+label_key = "settings.battery_toast_seconds.label"
+default = 6
+min = 2
+max = 30
+
+# ---------- entries ----------
+[[service]]
+id = "watch"
+entry = "service.luau"
+
+[[layer]]
+id = "alarm"
+entry = "alarm.luau"
+layer = "overlay"
+anchors = ["top", "bottom", "left", "right"]
+exclusive_zone = -1
+keyboard = "exclusive"
+output = "all"
+
+[[layer]]
+id = "battery"
+entry = "battery.luau"
+layer = "overlay"
+anchors = ["top", "right"]
+width = 340
+height = 104
+margins = { top = 24, right = 24 }
+click_through = true
+keyboard = "none"
+output = "focused"
+
+# Place this on the lockscreen (see README) - it is hidden unless an alert is live.
+[[desktop_widget]]
+id = "banner"
+entry = "banner.luau"

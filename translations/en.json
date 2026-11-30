@@ -1,0 +1,19 @@
+{
+  "settings.interval_minutes.label": "Alarm interval (minutes)",
+  "settings.interval_minutes.description": "How often the full-screen time alert appears.",
+  "settings.align_to_clock.label": "Align to the clock",
+  "settings.align_to_clock.description": "Fire on :00/:30 style boundaries instead of N minutes after load.",
+  "settings.alarm_title.label": "Alarm title",
+  "settings.time_format.label": "Time format",
+  "settings.time_format.description": "strftime pattern, e.g. %H:%M or %I:%M %p.",
+  "settings.snooze_minutes.label": "Snooze (minutes)",
+  "settings.alarm_output.label": "Show alarm on",
+  "settings.alarm_output.all": "All monitors",
+  "settings.alarm_output.focused": "Focused monitor",
+  "settings.sound_file.label": "Alarm sound",
+  "settings.sound_file.description": "Optional audio file played when the alarm fires.",
+  "settings.battery_enabled.label": "Battery drop alerts",
+  "settings.battery_step.label": "Alert every (% drop)",
+  "settings.battery_step.description": "A toast appears each time the level falls through a multiple of this.",
+  "settings.battery_toast_seconds.label": "Battery toast duration (seconds)"
+}
